@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lap Organizer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="logo">Lap Organizer</div>
+  <div class="tagline">Find your role · Get your perfect laptop</div>
+</div>
+
+<div class="quiz-container">
+
+ <!-- INTRO SCREEN --> 
+  <div class="screen active" id="screen-intro">
+    <div class="question-card" style="text-align:center; padding: 48px 32px;">
+      <div style="font-size: 56px; margin-bottom: 20px;">🧪</div>
+      <div style="font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:#e8e4ff; margin-bottom:12px;">
+        Discover Your Lap Role
+      </div>
+      <div style="font-size:15px; color:#8b8aaa; line-height:1.7; margin-bottom:32px;">
+        Answer 10 quick questions and we'll match you with your ideal team — Coder, Designer, or Writer — and recommend the perfect laptop for you.
+      </div>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:32px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#6a6aba;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#60a5fa;display:inline-block;"></span> Coders
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#6a6aba;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#f472b6;display:inline-block;"></span> Designers
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#6a6aba;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#34d399;display:inline-block;"></span> Writers
+        </div>
+      </div>
+      <button class="nav-btn btn-next" onclick="startQuiz()" style="max-width:260px;margin:0 auto;display:block;">
+        Start Quiz →
+      </button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screen-quiz">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="prog-fill" style="width:10%"></div>
+    </div>
+    <div class="progress-label" id="prog-label">Question 1 of 10</div>
+
+    <div class="question-card" id="q-card">
+      <div class="q-number" id="q-num">Question 01</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options-grid" id="q-options"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn btn-back" id="btn-back" onclick="prevQ()">← Back</button>
+      <button class="nav-btn btn-next" id="btn-next" onclick="nextQ()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="screen" id="screen-result"> 
+    <div class="result-hero">
+      <span class="role-icon" id="res-icon"></span>
+      <div class="role-title" id="res-title"></div>
+      <div class="role-subtitle" id="res-subtitle"></div>
+    </div>
+
+    <div class="laptop-section">
+      <div class="section-label" style="color:#a78bfa">Recommended Laptop Specs</div>
+      <div class="spec-grid" id="spec-grid"></div>
+    </div>
+
+    <div class="laptop-section" style="margin-top:16px;">
+      <div class="section-label" style="color:#a78bfa">Your Score Breakdown</div>
+      <div class="score-bar-section" id="score-bars"></div>
+    </div>
+
+    <button class="restart-btn" onclick="restart()">↩ Retake the Quiz</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
