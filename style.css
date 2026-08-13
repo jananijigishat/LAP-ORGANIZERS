@@ -1,0 +1,348 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: #505056;
+  color: #e8e4ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Hero ── */
+.hero {
+  text-align: center;
+  padding: 60px 24px 40px;
+  position: relative;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a0a3a 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-size: 15px;
+  color: #8b8aaa;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+/* ── Quiz Container ── */
+.quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ── Progress Bar ── */
+.progress-bar-wrap {
+  background: #1a1a2e;
+  border-radius: 999px;
+  height: 6px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a78bfa, #60a5fa);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #5a5a7a;
+  text-align: right;
+  margin-top: 6px;
+  margin-bottom: 28px;
+}
+
+/* ── Question Card ── */
+.question-card {
+  background: #12122a;
+  border: 1px solid #2a2a4a;
+  border-radius: 20px;
+  padding: 36px 32px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.q-number {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a78bfa;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.q-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #e8e4ff;
+  line-height: 1.4;
+  margin-bottom: 28px;
+}
+
+/* ── Options ── */
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-btn {
+  background: #0f0f22;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #b0aed0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.option-btn:hover {
+  border-color: #a78bfa;
+  background: #1a0f35;
+  color: #e8e4ff;
+  transform: translateX(4px);
+}
+
+.option-btn.selected {
+  border-color: #a78bfa;
+  background: #1a0f35;
+  color: #c4b5fd;
+}
+
+.option-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #3a3a5a;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.option-btn.selected .option-dot {
+  border-color: #a78bfa;
+  background: #a78bfa;
+}
+
+.option-dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.option-btn.selected .option-dot-inner { opacity: 1; }
+
+/* ── Navigation Buttons ── */
+.nav-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 16px;
+  border-radius: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-back {
+  background: #1a1a2e;
+  color: #8b8aaa;
+  border: 1px solid #2a2a4a;
+}
+
+.btn-back:hover { background: #22223a; color: #b0aed0; }
+
+.btn-next {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(124,58,237,0.3);
+}
+
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,58,237,0.4); }
+.btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ── Result Screen ── */
+.result-hero {
+  text-align: center;
+  padding: 32px 0 28px;
+}
+
+.role-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.role-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.role-subtitle {
+  font-size: 15px;
+  color: #8b8aaa;
+  margin-bottom: 0;
+}
+
+/* ── Laptop / Spec Section ── */
+.laptop-section {
+  background: #12122a;
+  border: 1px solid #2a2a4a;
+  border-radius: 20px;
+  padding: 28px;
+  margin-top: 24px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.spec-card {
+  background: #0a0a1a;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #1e1e38;
+}
+
+.spec-name {
+  font-size: 11px;
+  color: #5a5a7a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.spec-val {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.spec-desc {
+  font-size: 12px;
+  color: #6a6a8a;
+}
+
+/* ── Score Bars ── */
+.score-bar-section { margin-top: 4px; }
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.score-role-name {
+  font-size: 13px;
+  color: #8b8aaa;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.score-track {
+  flex: 1;
+  background: #1a1a2e;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 1s ease;
+}
+
+.score-pct {
+  font-size: 13px;
+  font-weight: 600;
+  width: 36px;
+  text-align: right;
+}
+
+/* ── Restart Button ── */
+.restart-btn {
+  width: 100%;
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  color: #8b8aaa;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.restart-btn:hover { background: #22223a; color: #c4b5fd; }
+
+/* ── Role Colors ── */
+.role-coder    { color: #60a5fa; }
+.role-designer { color: #f472b6; }
+.role-writer   { color: #34d399; }
+
+.dot-coder    { background: #60a5fa; }
+.dot-designer { background: #f472b6; }
+.dot-writer   { background: #34d399; }
+
+/* ── Screen Visibility ── */
+.screen { display: none; }
+.screen.active { display: block; }
